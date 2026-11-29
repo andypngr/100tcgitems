@@ -115,6 +115,8 @@
   #shop-base { z-index: 1; }
   #shop-character { z-index: 2; }
   #shop-counter { z-index: 3; }
+  #shop-poster { z-index: 4; }
+  #shop-coffee { z-index: 5; }
 
   .speech-bubble {
     position: absolute;
@@ -124,7 +126,7 @@
     background: rgba(255, 255, 255, 0.92);
     color: #222;
     font-family: 'Courier New', monospace;
-    font-size: 18px;
+    font-size: 23px;
     font-weight: bold;
     padding: 14px 20px;
     border-radius: 16px;
@@ -177,6 +179,8 @@
     <img id="shop-base" class="shop-layer" src="imgs/cardshop1.jpg" alt="shop">
     <img id="shop-character" class="shop-layer" src="imgs/character_main1.png" alt="character">
     <img id="shop-counter" class="shop-layer" src="imgs/counter.png" alt="counter">
+    <img id="shop-poster" class="shop-layer" src="imgs/poster.png" alt="poster">
+    <img id="shop-coffee" class="shop-layer" src="imgs/coffee1.png" alt="coffee">
     <div class="speech-bubble" id="speechBubble"></div>
   </div>
 </div>
@@ -194,9 +198,11 @@
     wow: ['imgs/character_wow1.png', 'imgs/character_wow2.png'],
     wave: ['imgs/character_wave1.png', 'imgs/character_wave2.png']
   };
+  const coffeeImages = ['imgs/coffee1.png', 'imgs/coffee2.png', 'imgs/coffee3.png'];
 
   let baseIndex = 0;
   let charIndex = 0;
+  let coffeeIndex = 0;
   let currentExpression = 'main';
 
   setInterval(() => {
@@ -209,6 +215,11 @@
     charIndex = (charIndex + 1) % frames.length;
     document.getElementById('shop-character').src = frames[charIndex];
   }, 500);
+
+  setInterval(() => {
+    coffeeIndex = (coffeeIndex + 1) % coffeeImages.length;
+    document.getElementById('shop-coffee').src = coffeeImages[coffeeIndex];
+  }, 600);
 
   // ----- Speech with expressions -----
   let speechLines = [];
@@ -225,7 +236,7 @@
     try {
       const res = await fetch(SPEECH_CSV_URL);
       const text = await res.text();
-      const rows = text.trim().split('\n').slice(1); // skip header row
+      const rows = text.trim().split('\n').slice(1);
 
       speechLines = rows.map(row => {
         const cols = parseCSVRow(row);
@@ -252,7 +263,6 @@
     bubble.textContent = line.text;
     bubble.classList.add('visible');
 
-    // Expression lasts 5 seconds, then return to main
     setTimeout(() => {
       setExpression('main');
       bubble.classList.remove('visible');
