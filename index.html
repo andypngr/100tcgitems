@@ -43,7 +43,6 @@
     position: absolute;
     top: 65%;
     left: 8%;
-    transform: translateY(0);
     background: rgba(255, 255, 255, 0.92);
     color: #222;
     font-family: 'Courier New', monospace;
@@ -115,16 +114,15 @@
   .ticker {
     display: flex;
     height: 100%;
-    animation: scroll-horizontal 60s linear infinite;
+    transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
     width: max-content;
   }
 
   .card-item {
     position: relative;
-    flex: 0 0 auto;
-    width: 180px;
+    flex: 0 0 calc(100vw / 7.5); /* ~7 cards visible + partial */
     height: 100%;
-    margin-right: 16px;
+    margin-right: 12px;
     border-radius: 6px;
     overflow: hidden;
     background: #222;
@@ -144,7 +142,7 @@
     right: 0;
     background: rgba(0, 0, 0, 0.75);
     color: white;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
     padding: 4px 6px;
     display: flex;
@@ -159,16 +157,10 @@
   .card-meta .soldout-price { color: #ef4444; text-decoration: line-through; }
   .card-meta .soldout { color: #ef4444; margin-left: 4px; text-transform: uppercase; }
   .card-meta .soon { color: #facc15; text-transform: uppercase; }
-
-  @keyframes scroll-horizontal {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
 </style>
 </head>
 <body>
 <div class="layout">
-  <!-- TOP: Shop -->
   <div class="shop-panel">
     <img id="shop-base" class="shop-layer" src="imgs/cardshop1.jpg" alt="shop">
     <img id="shop-character" class="shop-layer" src="imgs/character_main1.png" alt="character">
@@ -178,7 +170,6 @@
     <div class="speech-bubble" id="speechBubble"></div>
   </div>
 
-  <!-- BOTTOM: Feed -->
   <div class="feed-panel">
     <div class="info-bar" id="infoBar">Loading inventory...</div>
     <div class="ticker-wrap">
@@ -193,6 +184,7 @@
   const WORKER_URL = 'https://ebay-image-proxy.andypeninger.workers.dev';
 
   const EBAY_ITEM_ID_COLUMN = 6;
+  const CARDS_PER_VIEW = 7;
 
   const shopBases = ['imgs/cardshop1.jpg', 'imgs/cardshop2.jpg', 'imgs/cardshop3.jpg'];
   const expressions = {
@@ -303,7 +295,7 @@
   }
 
   function getPlaceholderImage() {
-    return 'https://via.placeholder.com/180x240/333333/ffffff?text=Card';
+    return 'https://via.placeholder.com/200x280/333333/ffffff?text=Card';
   }
 
   async function getImageFromWorker(itemId) {
@@ -314,6 +306,24 @@
       const data = await res.json();
       return data.imageUrl || getPlaceholderImage();
     } catch (e) { return getPlaceholderImage(); }
+  }
+
+  let currentPage = 0;
+  let totalPages = 1;
+  let cardWidth = 0;
+
+  function updateTickerPosition() {
+    const ticker = document.getElementById('ticker');
+    if (!ticker || !cardWidth) return;
+    const offset = currentPage * CARDS_PER_VIEW * cardWidth;
+    ticker.style.transform = `translateX(-${offset}px)`;
+  }
+
+  function startPaging() {
+    setInterval(() => {
+      currentPage = (currentPage + 1) % totalPages;
+      updateTickerPosition();
+    }, 4000); // hold 4 seconds, then swipe
   }
 
   async function loadProducts() {
@@ -376,7 +386,20 @@
         `;
       });
 
-      ticker.innerHTML = html + html; // duplicate for seamless loop
+      ticker.innerHTML = html;
+
+      // Calculate card width and total pages after render
+      requestAnimationFrame(() => {
+        const firstCard = ticker.querySelector('.card-item');
+        if (firstCard) {
+          cardWidth = firstCard.offsetWidth + 12; // include margin
+          totalPages = Math.ceil(items.length / CARDS_PER_VIEW);
+          currentPage = 0;
+          updateTickerPosition();
+          startPaging();
+        }
+      });
+
       const valueDisplay = formatTotalValue(totalValue);
       infoBar.textContent = `${inStockCount} ITEMS - ${valueDisplay} IN STOCK - CHAT !# TO BUY`;
     } catch (e) {
