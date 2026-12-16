@@ -116,13 +116,14 @@
     height: 100%;
     transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
     width: max-content;
+    padding: 0 20px;
   }
 
   .card-item {
     position: relative;
-    flex: 0 0 calc(100vw / 7.5); /* ~7 cards visible + partial */
+    flex: 0 0 220px; /* fixed width to keep original-ish proportions */
     height: 100%;
-    margin-right: 12px;
+    margin-right: 28px; /* more spacing */
     border-radius: 6px;
     overflow: hidden;
     background: #222;
@@ -184,7 +185,7 @@
   const WORKER_URL = 'https://ebay-image-proxy.andypeninger.workers.dev';
 
   const EBAY_ITEM_ID_COLUMN = 6;
-  const CARDS_PER_VIEW = 7;
+  const CARDS_PER_VIEW = 5;
 
   const shopBases = ['imgs/cardshop1.jpg', 'imgs/cardshop2.jpg', 'imgs/cardshop3.jpg'];
   const expressions = {
@@ -295,7 +296,7 @@
   }
 
   function getPlaceholderImage() {
-    return 'https://via.placeholder.com/200x280/333333/ffffff?text=Card';
+    return 'https://via.placeholder.com/220x300/333333/ffffff?text=Card';
   }
 
   async function getImageFromWorker(itemId) {
@@ -323,7 +324,7 @@
     setInterval(() => {
       currentPage = (currentPage + 1) % totalPages;
       updateTickerPosition();
-    }, 4000); // hold 4 seconds, then swipe
+    }, 7000); // hold 7 seconds
   }
 
   async function loadProducts() {
@@ -388,12 +389,11 @@
 
       ticker.innerHTML = html;
 
-      // Calculate card width and total pages after render
       requestAnimationFrame(() => {
         const firstCard = ticker.querySelector('.card-item');
         if (firstCard) {
-          cardWidth = firstCard.offsetWidth + 12; // include margin
-          totalPages = Math.ceil(items.length / CARDS_PER_VIEW);
+          cardWidth = firstCard.offsetWidth + 28; // width + margin
+          totalPages = Math.max(1, Math.ceil(items.length / CARDS_PER_VIEW));
           currentPage = 0;
           updateTickerPosition();
           startPaging();
