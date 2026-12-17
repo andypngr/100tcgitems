@@ -89,7 +89,6 @@
     width: 100%;
     position: relative;
     background: #000;
-    padding-bottom: 24px; /* extra bottom spacing */
   }
 
   .info-bar {
@@ -108,7 +107,9 @@
   .ticker-wrap {
     position: absolute;
     top: 32px;
-    left: 0; right: 0; bottom: 24px; /* leave room at bottom */
+    left: 0;
+    right: 0;
+    bottom: 16px;
     overflow: hidden;
   }
 
@@ -117,16 +118,16 @@
     height: 100%;
     transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
     width: max-content;
-    padding: 0 20px;
-    align-items: flex-start; /* top-align cards */
+    padding: 8px 20px 0 20px;
+    align-items: flex-end;
   }
 
   .card-item {
     position: relative;
     flex: 0 0 auto;
-    width: 200px;
-    height: auto;
-    margin-right: 32px; /* more spacing */
+    width: 180px;
+    height: calc(100% - 8px);
+    margin-right: 28px;
     border-radius: 6px;
     overflow: hidden;
     background: #222;
@@ -134,10 +135,10 @@
 
   .card-item img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
     display: block;
-    max-height: 100%;
-    object-fit: contain; /* preserve original proportions */
   }
 
   .card-meta {
@@ -145,9 +146,9 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.8);
     color: white;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
     padding: 4px 6px;
     display: flex;
@@ -300,7 +301,7 @@
   }
 
   function getPlaceholderImage() {
-    return 'https://via.placeholder.com/200x280/333333/ffffff?text=Card';
+    return 'https://via.placeholder.com/180x250/333333/ffffff?text=Card';
   }
 
   async function getImageFromWorker(itemId) {
@@ -398,7 +399,7 @@
       requestAnimationFrame(() => {
         const firstCard = ticker.querySelector('.card-item');
         if (firstCard) {
-          cardStep = firstCard.offsetWidth + 32; // width + margin
+          cardStep = firstCard.offsetWidth + 28;
           currentPage = 0;
           updateTickerPosition();
           startPaging();
