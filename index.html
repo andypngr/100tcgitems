@@ -9,14 +9,94 @@
 
   .layout {
     display: flex;
-    flex-direction: column;
     height: 100%;
     width: 100%;
   }
 
-  .shop-panel {
-    height: 60%;
+  /* LEFT: Vertical Feed */
+  .feed-panel {
+    width: 33.333%;
+    height: 100%;
+    background: transparent;
+    position: relative;
+  }
+
+  .info-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.85);
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 6px 12px;
+    text-align: center;
+    letter-spacing: 0.5px;
+    z-index: 10;
+  }
+
+  .ticker-wrap {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: #000;
+    overflow: hidden;
+    padding-top: 32px;
+  }
+
+  .ticker {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 32px;
+    animation: scroll 792s linear infinite;
     width: 100%;
+  }
+
+  .card-item {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #222;
+  }
+
+  .card-item img {
+    width: 100%;
+    aspect-ratio: 3.16 / 5.34;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-meta {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 6px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-meta.soldout,
+  .card-meta.soon { justify-content: center; }
+
+  .card-meta .price { color: #4ade80; }
+  .card-meta .soldout-price { color: #ef4444; text-decoration: line-through; }
+  .card-meta .soldout { color: #ef4444; margin-left: 4px; text-transform: uppercase; }
+  .card-meta .soon { color: #facc15; text-transform: uppercase; }
+
+  @keyframes scroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
+
+  /* RIGHT: Shop */
+  .shop-panel {
+    width: 66.667%;
+    height: 100%;
     position: relative;
     overflow: hidden;
     background: #a28f81;
@@ -81,90 +161,17 @@
     border-color: transparent transparent rgba(255,255,255,0.92) transparent;
     z-index: 1;
   }
-
-  .feed-panel {
-    height: 40%;
-    width: 100%;
-    position: relative;
-    background: #000;
-  }
-
-  .info-bar {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    background: rgba(0,0,0,0.85);
-    color: white;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 6px 12px;
-    text-align: center;
-    letter-spacing: 0.5px;
-    z-index: 10;
-  }
-
-  .ticker-wrap {
-    position: absolute;
-    top: 32px;
-    left: 0;
-    right: 0;
-    bottom: 28px;
-    overflow: hidden;
-  }
-
-  .ticker {
-    display: flex;
-    height: 100%;
-    transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
-    width: max-content;
-    padding: 4px 20px 12px 20px;
-    align-items: flex-end;
-  }
-
-  .card-item {
-    position: relative;
-    flex: 0 0 auto;
-    width: 160px;
-    height: calc(100% - 4px);
-    margin-right: 20px;
-    border-radius: 6px;
-    overflow: hidden;
-    background: #222;
-  }
-
-  .card-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-    display: block;
-  }
-
-  .card-meta {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(0, 0, 0, 0.8);
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    padding: 5px 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .card-meta.soldout,
-  .card-meta.soon { justify-content: center; }
-
-  .card-meta .price { color: #4ade80; }
-  .card-meta .soldout-price { color: #ef4444; text-decoration: line-through; }
-  .card-meta .soldout { color: #ef4444; margin-left: 4px; text-transform: uppercase; }
-  .card-meta .soon { color: #facc15; text-transform: uppercase; }
 </style>
 </head>
 <body>
 <div class="layout">
+  <div class="feed-panel">
+    <div class="info-bar" id="infoBar">Loading inventory...</div>
+    <div class="ticker-wrap">
+      <div class="ticker" id="ticker"></div>
+    </div>
+  </div>
+
   <div class="shop-panel">
     <img id="shop-base" class="shop-layer" src="imgs/cardshop1.jpg" alt="shop">
     <img id="shop-character" class="shop-layer" src="imgs/character_main1.png" alt="character">
@@ -172,13 +179,6 @@
     <img id="shop-poster" class="shop-layer" src="imgs/poster.png" alt="poster">
     <img id="shop-coffee" class="shop-layer" src="imgs/coffee1.png" alt="coffee">
     <div class="speech-bubble" id="speechBubble"></div>
-  </div>
-
-  <div class="feed-panel">
-    <div class="info-bar" id="infoBar">Loading inventory...</div>
-    <div class="ticker-wrap">
-      <div class="ticker" id="ticker"></div>
-    </div>
   </div>
 </div>
 
@@ -188,7 +188,6 @@
   const WORKER_URL = 'https://ebay-image-proxy.andypeninger.workers.dev';
 
   const EBAY_ITEM_ID_COLUMN = 6;
-  const CARDS_PER_VIEW = 7;
 
   const shopBases = ['imgs/cardshop1.jpg', 'imgs/cardshop2.jpg', 'imgs/cardshop3.jpg'];
   const expressions = {
@@ -299,7 +298,7 @@
   }
 
   function getPlaceholderImage() {
-    return 'https://via.placeholder.com/160x220/333333/ffffff?text=Card';
+    return 'https://via.placeholder.com/316x534/333333/ffffff?text=Card';
   }
 
   async function getImageFromWorker(itemId) {
@@ -310,28 +309,6 @@
       const data = await res.json();
       return data.imageUrl || getPlaceholderImage();
     } catch (e) { return getPlaceholderImage(); }
-  }
-
-  let currentOffset = 0;
-  let totalWidth = 0;
-  let cardStep = 0;
-
-  function updateTickerPosition() {
-    const ticker = document.getElementById('ticker');
-    if (!ticker) return;
-    ticker.style.transform = `translateX(-${currentOffset}px)`;
-  }
-
-  function startPaging() {
-    setInterval(() => {
-      if (!cardStep || !totalWidth) return;
-      const step = CARDS_PER_VIEW * cardStep;
-      currentOffset += step;
-      if (currentOffset >= totalWidth - (CARDS_PER_VIEW * cardStep)) {
-        currentOffset = 0;
-      }
-      updateTickerPosition();
-    }, 7000);
   }
 
   async function loadProducts() {
@@ -394,19 +371,7 @@
         `;
       });
 
-      ticker.innerHTML = html;
-
-      requestAnimationFrame(() => {
-        const firstCard = ticker.querySelector('.card-item');
-        if (firstCard) {
-          cardStep = firstCard.offsetWidth + 20;
-          totalWidth = items.length * cardStep;
-          currentOffset = 0;
-          updateTickerPosition();
-          startPaging();
-        }
-      });
-
+      ticker.innerHTML = html + html;
       const valueDisplay = formatTotalValue(totalValue);
       infoBar.textContent = `${inStockCount} ITEMS - ${valueDisplay} IN STOCK - CHAT !# TO BUY`;
     } catch (e) {
