@@ -45,8 +45,8 @@
   .ticker {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    padding: 16px;
+    gap: 32px;
+    padding: 32px;
     transition: transform 0.7s ease-in-out;
     width: 100%;
   }
@@ -72,7 +72,7 @@
     right: 0;
     background: rgba(0, 0, 0, 0.75);
     color: white;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: bold;
     padding: 6px 8px;
     display: flex;
@@ -392,7 +392,15 @@
       requestAnimationFrame(() => {
         const wrap = document.querySelector('.ticker-wrap');
         if (wrap) {
-          pageHeight = wrap.clientHeight;
+          // Calculate height of 2 rows (4 items) based on current layout
+          const firstCard = ticker.querySelector('.card-item');
+          if (firstCard) {
+            const cardHeight = firstCard.offsetHeight;
+            const gap = 32;
+            pageHeight = (cardHeight * 2) + gap + 32; // 2 rows + gap + padding
+          } else {
+            pageHeight = wrap.clientHeight;
+          }
           currentPage = 0;
           updateTickerPosition();
           startPaging();
