@@ -36,10 +36,10 @@
 
   .ticker-wrap {
     position: absolute;
-    top: 32px;
-    left: 0; right: 0; bottom: 0;
+    top: 0; left: 0; right: 0; bottom: 0;
     background: #000;
     overflow: hidden;
+    padding-top: 32px;
   }
 
   .ticker {
@@ -47,7 +47,7 @@
     grid-template-columns: 1fr 1fr;
     gap: 32px;
     padding: 32px;
-    transition: transform 0.7s ease-in-out;
+    animation: scroll 792s linear infinite;
     width: 100%;
   }
 
@@ -87,6 +87,11 @@
   .card-meta .soldout-price { color: #ef4444; text-decoration: line-through; }
   .card-meta .soldout { color: #ef4444; margin-left: 4px; text-transform: uppercase; }
   .card-meta .soon { color: #facc15; text-transform: uppercase; }
+
+  @keyframes scroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+  }
 
   /* RIGHT: Shop */
   .shop-panel {
@@ -183,7 +188,6 @@
   const WORKER_URL = 'https://ebay-image-proxy.andypeninger.workers.dev';
 
   const EBAY_ITEM_ID_COLUMN = 6;
-  const ITEMS_PER_PAGE = 4;
 
   const shopBases = ['imgs/cardshop1.jpg', 'imgs/cardshop2.jpg', 'imgs/cardshop3.jpg'];
   const expressions = {
@@ -307,25 +311,6 @@
     } catch (e) { return getPlaceholderImage(); }
   }
 
-  let currentPage = 0;
-  let totalItems = 0;
-  let pageHeight = 0;
-
-  function updateTickerPosition() {
-    const ticker = document.getElementById('ticker');
-    if (!ticker || !pageHeight) return;
-    const offset = currentPage * pageHeight;
-    ticker.style.transform = `translateY(-${offset}px)`;
-  }
-
-  function startPaging() {
-    setInterval(() => {
-      const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
-      currentPage = (currentPage + 1) % totalPages;
-      updateTickerPosition();
-    }, 4000);
-  }
-
   async function loadProducts() {
     try {
       const res = await fetch(CSV_URL);
@@ -371,7 +356,6 @@
         items.push({ lineNumber, ebayItemId, priceHtml, metaClass, numberHtml });
       });
 
-      totalItems = items.length;
       const images = await Promise.all(items.map(item => getImageFromWorker(item.ebayItemId)));
 
       let html = '';
@@ -387,26 +371,7 @@
         `;
       });
 
-      ticker.innerHTML = html;
-
-      requestAnimationFrame(() => {
-        const wrap = document.querySelector('.ticker-wrap');
-        if (wrap) {
-          // Calculate height of 2 rows (4 items) based on current layout
-          const firstCard = ticker.querySelector('.card-item');
-          if (firstCard) {
-            const cardHeight = firstCard.offsetHeight;
-            const gap = 32;
-            pageHeight = (cardHeight * 2) + gap + 32; // 2 rows + gap + padding
-          } else {
-            pageHeight = wrap.clientHeight;
-          }
-          currentPage = 0;
-          updateTickerPosition();
-          startPaging();
-        }
-      });
-
+      ticker.innerHTML = html + html;
       const valueDisplay = formatTotalValue(totalValue);
       infoBar.textContent = `${inStockCount} ITEMS - ${valueDisplay} IN STOCK - CHAT !# TO BUY`;
     } catch (e) {
