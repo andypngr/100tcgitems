@@ -17,7 +17,6 @@
   .feed-panel {
     width: 33.333%;
     height: 100%;
-    background: transparent;
     position: relative;
   }
 
@@ -93,7 +92,7 @@
     100% { transform: translateY(-50%); }
   }
 
-  /* RIGHT: GIF fixed to the right edge */
+  /* RIGHT: Slowed GIF */
   .art-panel {
     width: 66.667%;
     height: 100%;
@@ -102,15 +101,12 @@
     background: #000;
   }
 
-  .art-panel img {
+  .art-panel canvas {
     position: absolute;
     top: 0;
     right: 0;
     height: 100%;
     width: auto;
-    max-width: none;
-    object-fit: cover;
-    object-position: right center;
   }
 </style>
 </head>
@@ -124,14 +120,14 @@
   </div>
 
   <div class="art-panel">
-    <img src="imgs/artbg.gif" alt="art background">
+    <canvas id="artCanvas"></canvas>
   </div>
 </div>
 
 <script>
+  // === Feed code ===
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQC0oTQEVVzoNRYrTdZ4LU3yRZZCQugnVwj0_sUUJcUDw4l_DbncBWdWIWZxLvRT5b9j5l_9a0LfA2V/pub?gid=866828695&single=true&output=csv';
   const WORKER_URL = 'https://ebay-image-proxy.andypeninger.workers.dev';
-
   const EBAY_ITEM_ID_COLUMN = 6;
 
   function parseCSVRow(row) {
@@ -256,6 +252,46 @@
 
   loadProducts();
   setInterval(loadProducts, 120000);
+
+  // === Slowed GIF (half speed) ===
+  const canvas = document.getElementById('artCanvas');
+  const ctx = canvas.getContext('2d');
+  const gif = new Image();
+  gif.src = 'imgs/artbg.gif';
+
+  let lastTime = 0;
+  const speedMultiplier = 2; // 2 = half speed
+
+  function resizeCanvas() {
+    const panel = canvas.parentElement;
+    canvas.width = panel.offsetWidth;
+    canvas.height = panel.offsetHeight;
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+
+  gif.onload = () => {
+    resizeCanvas();
+    requestAnimationFrame(draw);
+  };
+
+  function draw(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    const elapsed = timestamp - lastTime;
+
+    // Only draw every other frame effectively by delaying
+    if (elapsed > 1000 / 30 * speedMultiplier) { // adjust base rate as needed
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const ratio = gif.height / gif.width;
+      const drawHeight = canvas.height;
+      const drawWidth = drawHeight / ratio;
+      const x = canvas.width - drawWidth; // stick to right
+      ctx.drawImage(gif, x, 0, drawWidth, drawHeight);
+      lastTime = timestamp;
+    }
+
+    requestAnimationFrame(draw);
+  }
 </script>
 </body>
 </html>
