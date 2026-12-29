@@ -93,7 +93,7 @@
     100% { transform: translateY(-50%); }
   }
 
-  /* RIGHT: GIF background */
+  /* RIGHT: GIF fixed to the right edge */
   .art-panel {
     width: 66.667%;
     height: 100%;
@@ -105,10 +105,12 @@
   .art-panel img {
     position: absolute;
     top: 0;
-    left: 0;
-    width: 100%;
+    right: 0;
     height: 100%;
+    width: auto;
+    max-width: none;
     object-fit: cover;
+    object-position: right center;
   }
 </style>
 </head>
