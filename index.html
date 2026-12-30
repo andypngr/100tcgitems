@@ -17,6 +17,24 @@
     width: 33.333%;
     height: 100%;
     position: relative;
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      98% 8%,
+      100% 16%,
+      97.5% 24%,
+      100% 32%,
+      98.2% 40%,
+      100% 48%,
+      97.8% 56%,
+      100% 64%,
+      98.5% 72%,
+      100% 80%,
+      97.6% 88%,
+      100% 96%,
+      100% 100%,
+      0% 100%
+    );
   }
 
   .info-bar {
@@ -70,7 +88,7 @@
     right: 0;
     background: rgba(0, 0, 0, 0.75);
     color: white;
-    font-size: 14px;
+    font-size: 17px;
     font-weight: bold;
     padding: 4px 5px;
     display: flex;
@@ -306,13 +324,11 @@
         items.push({ lineNumber, ebayItemId, priceHtml, metaClass, numberHtml });
       });
 
-      // Only fetch images on first load (or if forced)
       let images = [];
       if (!imagesLoaded || forceImages) {
         images = await Promise.all(items.map(item => getImageFromWorker(item.ebayItemId)));
         imagesLoaded = true;
       } else {
-        // Reuse existing images if already loaded
         const existingImgs = ticker.querySelectorAll('img');
         images = Array.from(existingImgs).slice(0, items.length).map(img => img.src);
         while (images.length < items.length) images.push(getPlaceholderImage());
@@ -341,8 +357,7 @@
   }
 
   loadSpeech();
-  loadProducts(true); // Force image load on first run
-  // Refresh inventory numbers every 2 minutes, but don't re-fetch images
+  loadProducts(true);
   setInterval(() => loadProducts(false), 120000);
 </script>
 </body>
