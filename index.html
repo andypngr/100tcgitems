@@ -13,7 +13,6 @@
     width: 100%;
   }
 
-  /* LEFT: Vertical Feed */
   .feed-panel {
     width: 33.333%;
     height: 100%;
@@ -92,7 +91,6 @@
     100% { transform: translateY(-50%); }
   }
 
-  /* RIGHT: GIF shifted 200px to the right */
   .art-panel {
     width: 66.667%;
     height: 100%;
@@ -112,31 +110,50 @@
     object-position: right center;
   }
 
-  /* Speech bubble centered in art area */
+  /* Watercolor-style speech bubble with subtle float */
   .speech-bubble {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.78);
     color: #222;
     font-family: 'Courier New', monospace;
     font-size: 25px;
     font-weight: bold;
-    padding: 14px 20px;
-    border-radius: 16px;
-    max-width: 70%;
+    padding: 16px 28px;
+    border-radius: 28px 42px 36px 24px / 32px 28px 40px 30px;
+    max-width: 80%;
     text-align: center;
     z-index: 10;
-    border: 5px solid #d1d5db;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
     line-height: 1.4;
     opacity: 0;
     transition: opacity 0.6s ease;
     pointer-events: none;
   }
 
-  .speech-bubble.visible { opacity: 1; }
+  .speech-bubble.visible {
+    opacity: 1;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%   { transform: translate(-50%, -50%); }
+    50%  { transform: translate(-50%, -53%); }
+    100% { transform: translate(-50%, -50%); }
+  }
+
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 14px 18px 14px;
+    border-style: solid;
+    border-color: transparent transparent rgba(255, 255, 255, 0.78) transparent;
+  }
 </style>
 </head>
 <body>
@@ -160,7 +177,6 @@
   const WORKER_URL = 'https://ebay-image-proxy.andypeninger.workers.dev';
   const EBAY_ITEM_ID_COLUMN = 6;
 
-  // === Speech lines ===
   let speechLines = [];
   let speechIndex = 0;
 
@@ -188,11 +204,10 @@
       setTimeout(() => {
         speechIndex = (speechIndex + 1) % speechLines.length;
         cycleSpeech();
-      }, 5000);
+      }, 8000);
     }, 5000);
   }
 
-  // === Feed code ===
   function parseCSVRow(row) {
     const result = [];
     let current = '';
