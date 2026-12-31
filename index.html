@@ -24,7 +24,7 @@
     top: 0; left: 0; right: 0;
     background: rgba(0,0,0,0.85);
     color: white;
-    font-size: 13px;
+    font-size: 17px;
     font-weight: bold;
     padding: 6px 12px;
     text-align: center;
@@ -331,7 +331,7 @@
 
       ticker.innerHTML = html + html;
       const valueDisplay = formatTotalValue(totalValue);
-      infoBar.textContent = `${inStockCount} ITEMS - ${valueDisplay} IN STOCK - CHAT !# TO BUY`;
+      infoBar.textContent = `${inStockCount} ITEMS - ${valueDisplay} IN STOCK - !menu`;
     } catch (e) {
       console.error(e);
       document.getElementById('infoBar').textContent = 'Error loading inventory';
