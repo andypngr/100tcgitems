@@ -279,7 +279,9 @@
         const status = (cols[8]?.trim() || '').toLowerCase();
         const lineNumber = index + 2;
         const ebayItemId = cols[EBAY_ITEM_ID_COLUMN]?.trim() || '';
-        if (!rawPrice && !ebayItemId) return;
+        
+        // Only show rows that have an item number
+        if (!ebayItemId) return;
 
         const isSoldOut = status === 'sold out';
         const isSoon = status === 'soon';
