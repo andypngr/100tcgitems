@@ -7,135 +7,71 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #000; overflow: hidden; font-family: 'Courier New', monospace; }
 
-  .layout {
-    display: flex;
-    height: 100%;
-    width: 100%;
-  }
+  .layout { display: flex; height: 100%; width: 100%; }
 
-  .feed-panel {
-    width: 33.333%;
-    height: 100%;
-    position: relative;
-  }
+  .feed-panel { width: 33.333%; height: 100%; position: relative; }
 
   .info-bar {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    background: rgba(0,0,0,0.85);
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    padding: 6px 12px;
-    text-align: center;
-    letter-spacing: 0.5px;
-    z-index: 10;
+    position: absolute; top: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.85); color: white;
+    font-size: 17px; font-weight: bold; padding: 6px 12px;
+    text-align: center; letter-spacing: 0.5px; z-index: 10;
   }
 
   .ticker-wrap {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: #000;
-    overflow: hidden;
-    padding-top: 32px;
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: #000; overflow: hidden; padding-top: 32px;
   }
 
   .ticker {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 16px;
-    padding: 16px;
-    animation: scroll 792s linear infinite;
-    width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px; padding: 16px;
+    animation: scroll 792s linear infinite; width: 100%;
   }
 
   .card-item {
-    position: relative;
-    border-radius: 6px;
-    overflow: hidden;
-    background: #222;
+    position: relative; border-radius: 6px; overflow: hidden; background: #222;
   }
 
   .card-item img {
-    width: 100%;
-    aspect-ratio: 3.16 / 5.34;
-    object-fit: cover;
-    display: block;
+    width: 100%; aspect-ratio: 3.16 / 5.34; object-fit: cover; display: block;
   }
 
   .card-meta {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(0, 0, 0, 0.75);
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    padding: 4px 5px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.75); color: white; font-size: 17px;
+    font-weight: bold; padding: 4px 5px;
+    display: flex; justify-content: space-between; align-items: center;
   }
 
-  .card-meta.soldout,
-  .card-meta.soon { justify-content: center; }
-
+  .card-meta.soldout, .card-meta.soon { justify-content: center; }
   .card-meta .price { color: #4ade80; }
   .card-meta .soldout-price { color: #ef4444; text-decoration: line-through; }
   .card-meta .soldout { color: #ef4444; margin-left: 3px; text-transform: uppercase; }
   .card-meta .soon { color: #facc15; text-transform: uppercase; }
 
-  @keyframes scroll {
-    0% { transform: translateY(0); }
-    100% { transform: translateY(-50%); }
-  }
+  @keyframes scroll { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
 
-  .art-panel {
-    width: 66.667%;
-    height: 100%;
-    position: relative;
-    overflow: hidden;
-    background: #000;
-  }
+  .art-panel { width: 66.667%; height: 100%; position: relative; overflow: hidden; background: #000; }
 
   .art-panel img {
-    position: absolute;
-    top: 0;
-    right: -150px;
-    height: 100%;
-    width: auto;
-    max-width: none;
-    object-fit: cover;
-    object-position: right center;
+    position: absolute; top: 0; right: -150px; height: 100%; width: auto;
+    max-width: none; object-fit: cover; object-position: right center;
   }
 
   .speech-bubble {
-    position: absolute;
-    top: calc(50% + 50px);
-    left: 50%;
+    position: absolute; top: calc(50% + 50px); left: 50%;
     transform: translate(-50%, -50%);
-    background: rgba(255, 255, 255, 0.78);
-    color: #222;
-    font-family: 'Courier New', monospace;
-    font-size: 25px;
-    font-weight: bold;
+    background: rgba(255,255,255,0.78); color: #222;
+    font-family: 'Courier New', monospace; font-size: 25px; font-weight: bold;
     padding: 16px 28px;
     border-radius: 28px 42px 36px 24px / 32px 28px 40px 30px;
-    max-width: 80%;
-    text-align: center;
-    z-index: 10;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-    line-height: 1.4;
-    opacity: 0;
-    transition: opacity 0.6s ease;
-    pointer-events: none;
+    max-width: 80%; text-align: center; z-index: 10;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12); line-height: 1.4;
+    opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
   }
 
-  .speech-bubble.visible {
-    opacity: 1;
-    animation: float 4s ease-in-out infinite;
-  }
+  .speech-bubble.visible { opacity: 1; animation: float 4s ease-in-out infinite; }
 
   @keyframes float {
     0%   { transform: translate(-50%, -50%); }
@@ -144,14 +80,10 @@
   }
 
   .speech-bubble::after {
-    content: '';
-    position: absolute;
-    top: -18px;
-    left: 50%;
+    content: ''; position: absolute; top: -18px; left: 50%;
     transform: translateX(-50%);
-    border-width: 0 14px 18px 14px;
-    border-style: solid;
-    border-color: transparent transparent rgba(255, 255, 255, 0.78) transparent;
+    border-width: 0 14px 18px 14px; border-style: solid;
+    border-color: transparent transparent rgba(255,255,255,0.78) transparent;
   }
 </style>
 </head>
@@ -163,7 +95,6 @@
       <div class="ticker" id="ticker"></div>
     </div>
   </div>
-
   <div class="art-panel">
     <img src="imgs/artbg.gif" alt="art background">
     <div class="speech-bubble" id="speechBubble"></div>
@@ -187,15 +118,14 @@
       const rows = text.trim().split('\n').slice(1);
       speechLines = rows.map(row => {
         const cols = parseCSVRow(row);
-        const text = (cols[1] || '').trim();
-        return text;
-      }).filter(line => line.length > 0);
-      if (speechLines.length > 0) cycleSpeech();
-    } catch (e) { console.error('Speech load failed', e); }
+        return (cols[1] || '').trim();
+      }).filter(Boolean);
+      if (speechLines.length) cycleSpeech();
+    } catch (e) { console.error(e); }
   }
 
   function cycleSpeech() {
-    if (speechLines.length === 0) return;
+    if (!speechLines.length) return;
     const bubble = document.getElementById('speechBubble');
     bubble.textContent = speechLines[speechIndex];
     bubble.classList.add('visible');
@@ -209,56 +139,53 @@
   }
 
   function parseCSVRow(row) {
-    const result = [];
-    let current = '';
-    let inQuotes = false;
+    const result = []; let current = ''; let inQuotes = false;
     for (let i = 0; i < row.length; i++) {
-      const char = row[i];
-      const nextChar = row[i + 1];
-      if (char === '"' && inQuotes && nextChar === '"') { current += '"'; i++; }
-      else if (char === '"') { inQuotes = !inQuotes; }
-      else if (char === ',' && !inQuotes) { result.push(current); current = ''; }
-      else { current += char; }
+      const c = row[i], n = row[i+1];
+      if (c === '"' && inQuotes && n === '"') { current += '"'; i++; }
+      else if (c === '"') inQuotes = !inQuotes;
+      else if (c === ',' && !inQuotes) { result.push(current); current = ''; }
+      else current += c;
     }
     result.push(current);
     return result;
   }
 
-  function parsePrice(str) {
-    if (!str) return 0;
-    return parseFloat(str.replace(/[^0-9.]/g, '')) || 0;
-  }
-
+  function parsePrice(str) { return parseFloat((str||'').replace(/[^0-9.]/g,'')) || 0; }
   function formatPrice(str) {
-    if (!str) return '';
-    const num = parsePrice(str);
-    if (num === 0) return str;
-    return '$' + Math.round(num).toLocaleString('en-US');
+    const n = parsePrice(str);
+    return n ? '$' + Math.round(n).toLocaleString('en-US') : (str||'');
   }
-
-  function formatTotalValue(value) {
-    if (value < 100000) return '$' + Math.round(value).toLocaleString('en-US');
-    if (value >= 1000000) {
-      const millions = Math.floor(value / 100000) / 10;
-      return '$' + (millions % 1 === 0 ? millions.toFixed(0) : millions.toFixed(1)) + 'M+';
+  function formatTotalValue(v) {
+    if (v < 100000) return '$' + Math.round(v).toLocaleString('en-US');
+    if (v >= 1000000) {
+      const m = Math.floor(v/100000)/10;
+      return '$' + (m%1===0 ? m.toFixed(0) : m.toFixed(1)) + 'M+';
     }
-    return '$' + Math.floor(value / 100000) + '00K+';
+    return '$' + Math.floor(v/100000) + '00K+';
   }
-
-  function getPlaceholderImage() {
-    return 'https://via.placeholder.com/316x534/333333/ffffff?text=Card';
-  }
+  function getPlaceholder() { return 'https://via.placeholder.com/316x534/333333/ffffff?text=Card'; }
 
   async function getImageFromWorker(itemId) {
-    if (!itemId) return getPlaceholderImage();
+    if (!itemId) return getPlaceholder();
     try {
       const res = await fetch(`${WORKER_URL}?itemId=${encodeURIComponent(itemId)}`);
-      if (!res.ok) return getPlaceholderImage();
+      if (!res.ok) return getPlaceholder();
       const data = await res.json();
-      return data.imageUrl || getPlaceholderImage();
-    } catch (e) {
-      return getPlaceholderImage();
+      return data.imageUrl || getPlaceholder();
+    } catch { return getPlaceholder(); }
+  }
+
+  // Load images in small batches with delay
+  async function loadImagesInBatches(items, batchSize = 8, delayMs = 400) {
+    const images = new Array(items.length);
+    for (let i = 0; i < items.length; i += batchSize) {
+      const batch = items.slice(i, i + batchSize);
+      const batchImages = await Promise.all(batch.map(item => getImageFromWorker(item.ebayItemId)));
+      batchImages.forEach((url, idx) => { images[i + idx] = url; });
+      if (i + batchSize < items.length) await new Promise(r => setTimeout(r, delayMs));
     }
+    return images;
   }
 
   async function loadProducts(forceImages = false) {
@@ -270,39 +197,30 @@
       const infoBar = document.getElementById('infoBar');
 
       const items = [];
-      let inStockCount = 0;
-      let totalValue = 0;
+      let inStockCount = 0, totalValue = 0;
 
       rows.forEach((row, index) => {
         const cols = parseCSVRow(row);
-        const rawPrice = cols[7]?.trim() || '';
-        const status = (cols[8]?.trim() || '').toLowerCase();
+        const rawPrice = (cols[7]||'').trim();
+        const status = (cols[8]||'').trim().toLowerCase();
         const lineNumber = index + 2;
-        const ebayItemId = cols[EBAY_ITEM_ID_COLUMN]?.trim() || '';
-        
-        // Only show rows that have an item number
+        const ebayItemId = (cols[EBAY_ITEM_ID_COLUMN]||'').trim();
         if (!ebayItemId) return;
 
         const isSoldOut = status === 'sold out';
         const isSoon = status === 'soon';
         const displayPrice = formatPrice(rawPrice);
-
-        let priceHtml = '';
-        let metaClass = 'card-meta';
-        let numberHtml = `<span>${lineNumber}</span>`;
+        let priceHtml = '', metaClass = 'card-meta', numberHtml = `<span>${lineNumber}</span>`;
 
         if (isSoon) {
           priceHtml = `<span class="soon">COMING SOON!</span>`;
-          metaClass = 'card-meta soon';
-          numberHtml = '';
+          metaClass = 'card-meta soon'; numberHtml = '';
         } else if (isSoldOut) {
           priceHtml = `<span class="soldout-price">${displayPrice}</span><span class="soldout">sold out</span>`;
-          metaClass = 'card-meta soldout';
-          numberHtml = '';
+          metaClass = 'card-meta soldout'; numberHtml = '';
         } else if (rawPrice) {
           priceHtml = `<span class="price">${displayPrice}</span>`;
-          inStockCount++;
-          totalValue += parsePrice(rawPrice);
+          inStockCount++; totalValue += parsePrice(rawPrice);
         }
 
         items.push({ lineNumber, ebayItemId, priceHtml, metaClass, numberHtml });
@@ -310,30 +228,29 @@
 
       let images = [];
       if (!imagesLoaded || forceImages) {
-        images = await Promise.all(items.map(item => getImageFromWorker(item.ebayItemId)));
+        infoBar.textContent = 'Loading images...';
+        images = await loadImagesInBatches(items, 6, 500);
         imagesLoaded = true;
       } else {
-        const existingImgs = ticker.querySelectorAll('img');
-        images = Array.from(existingImgs).slice(0, items.length).map(img => img.src);
-        while (images.length < items.length) images.push(getPlaceholderImage());
+        const existing = ticker.querySelectorAll('img');
+        images = Array.from(existing).slice(0, items.length).map(img => img.src);
+        while (images.length < items.length) images.push(getPlaceholder());
       }
 
       let html = '';
       items.forEach((item, i) => {
         html += `
           <div class="card-item">
-            <img src="${images[i] || getPlaceholderImage()}" alt="Item ${item.lineNumber}">
+            <img src="${images[i] || getPlaceholder()}" alt="Item ${item.lineNumber}">
             <div class="${item.metaClass}">
               ${item.numberHtml}
               <span>${item.priceHtml}</span>
             </div>
-          </div>
-        `;
+          </div>`;
       });
 
       ticker.innerHTML = html + html;
-      const valueDisplay = formatTotalValue(totalValue);
-      infoBar.textContent = `${inStockCount} ITEMS - ${valueDisplay} IN STOCK - !menu`;
+      infoBar.textContent = `${inStockCount} ITEMS - ${formatTotalValue(totalValue)} IN STOCK - !menu`;
     } catch (e) {
       console.error(e);
       document.getElementById('infoBar').textContent = 'Error loading inventory';
@@ -342,7 +259,7 @@
 
   loadSpeech();
   loadProducts(true);
-  setInterval(() => loadProducts(false), 120000);
+  setInterval(() => loadProducts(false), 180000);
 </script>
 </body>
 </html>
