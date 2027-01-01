@@ -104,12 +104,11 @@
 <script>
   const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQC0oTQEVVzoNRYrTdZ4LU3yRZZCQugnVwj0_sUUJcUDw4l_DbncBWdWIWZxLvRT5b9j5l_9a0LfA2V/pub?gid=866828695&single=true&output=csv';
   const SPEECH_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQC0oTQEVVzoNRYrTdZ4LU3yRZZCQugnVwj0_sUUJcUDw4l_DbncBWdWIWZxLvRT5b9j5l_9a0LfA2V/pub?gid=1794285275&single=true&output=csv';
-  const WORKER_URL = 'https://ebay-image-proxy.andypeninger.workers.dev';
   const EBAY_ITEM_ID_COLUMN = 6;
+  const IMAGE_URL_COLUMN = 10; // Column K
 
   let speechLines = [];
   let speechIndex = 0;
-  let imagesLoaded = false;
 
   async function loadSpeech() {
     try {
@@ -166,29 +165,7 @@
   }
   function getPlaceholder() { return 'https://via.placeholder.com/316x534/333333/ffffff?text=Card'; }
 
-  async function getImageFromWorker(itemId) {
-    if (!itemId) return getPlaceholder();
-    try {
-      const res = await fetch(`${WORKER_URL}?itemId=${encodeURIComponent(itemId)}`);
-      if (!res.ok) return getPlaceholder();
-      const data = await res.json();
-      return data.imageUrl || getPlaceholder();
-    } catch { return getPlaceholder(); }
-  }
-
-  // Load images in small batches with delay
-  async function loadImagesInBatches(items, batchSize = 8, delayMs = 400) {
-    const images = new Array(items.length);
-    for (let i = 0; i < items.length; i += batchSize) {
-      const batch = items.slice(i, i + batchSize);
-      const batchImages = await Promise.all(batch.map(item => getImageFromWorker(item.ebayItemId)));
-      batchImages.forEach((url, idx) => { images[i + idx] = url; });
-      if (i + batchSize < items.length) await new Promise(r => setTimeout(r, delayMs));
-    }
-    return images;
-  }
-
-  async function loadProducts(forceImages = false) {
+  async function loadProducts() {
     try {
       const res = await fetch(CSV_URL);
       const text = await res.text();
@@ -205,6 +182,7 @@
         const status = (cols[8]||'').trim().toLowerCase();
         const lineNumber = index + 2;
         const ebayItemId = (cols[EBAY_ITEM_ID_COLUMN]||'').trim();
+        const imageUrl = (cols[IMAGE_URL_COLUMN]||'').trim();
         if (!ebayItemId) return;
 
         const isSoldOut = status === 'sold out';
@@ -223,25 +201,15 @@
           inStockCount++; totalValue += parsePrice(rawPrice);
         }
 
-        items.push({ lineNumber, ebayItemId, priceHtml, metaClass, numberHtml });
+        items.push({ lineNumber, imageUrl, priceHtml, metaClass, numberHtml });
       });
 
-      let images = [];
-      if (!imagesLoaded || forceImages) {
-        infoBar.textContent = 'Loading images...';
-        images = await loadImagesInBatches(items, 6, 500);
-        imagesLoaded = true;
-      } else {
-        const existing = ticker.querySelectorAll('img');
-        images = Array.from(existing).slice(0, items.length).map(img => img.src);
-        while (images.length < items.length) images.push(getPlaceholder());
-      }
-
       let html = '';
-      items.forEach((item, i) => {
+      items.forEach((item) => {
+        const imgSrc = item.imageUrl || getPlaceholder();
         html += `
           <div class="card-item">
-            <img src="${images[i] || getPlaceholder()}" alt="Item ${item.lineNumber}">
+            <img src="${imgSrc}" alt="Item ${item.lineNumber}" onerror="this.src='${getPlaceholder()}'">
             <div class="${item.metaClass}">
               ${item.numberHtml}
               <span>${item.priceHtml}</span>
@@ -258,8 +226,8 @@
   }
 
   loadSpeech();
-  loadProducts(true);
-  setInterval(() => loadProducts(false), 180000);
+  loadProducts();
+  setInterval(loadProducts, 120000);
 </script>
 </body>
 </html>
